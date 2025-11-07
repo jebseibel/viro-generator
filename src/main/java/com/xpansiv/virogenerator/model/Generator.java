@@ -1,0 +1,71 @@
+package com.xpansiv.virogenerator.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "generators")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Generator {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(unique = true)
+    private String externalId;
+
+    @Column(nullable = false)
+    private String name;
+
+    private String type;
+
+    private String technology;
+
+    private Double capacity;
+
+    private String capacityUnit;
+
+    private String country;
+
+    private String state;
+
+    private String city;
+
+    private String address;
+
+    private Double latitude;
+
+    private Double longitude;
+
+    private String status;
+
+    private String registryId;
+
+    private String certificationStatus;
+
+    @Column(length = 2000)
+    private String description;
+
+    private LocalDateTime commissionDate;
+
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+}
